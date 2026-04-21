@@ -1,0 +1,1318 @@
+/* ===== RESET & GLOBAL ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+  line-height: 1.6;
+}
+/* ===== MAIN PAGE GRADIENT ===== */
+.min-h-screen {
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #f3e8ff, #dbeafe, #c7d2fe);
+}
+/* ===== TOP NAVIGATION – CENTERED LIST FORMAT WITH PURPLE HEART ===== */
+nav.top-nav {
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+nav.top-nav .container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+}
+nav.top-nav ul {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+nav.top-nav li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.purple-heart {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: #7c3aed; /* purple-600 */
+}
+nav.top-nav .title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+nav.top-nav .subtitle {
+  font-size: 0.95rem;
+  color: #64748b;
+  font-weight: 500;
+}
+nav.top-nav .greeting {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1e293b;
+  padding: 0.5rem 1.25rem;
+  background: #f3e8ff; /* light purple */
+  border-radius: 9999px;
+  border: 1px solid #d8b4fe;
+}
+nav.top-nav .action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: all 0.2s;
+}
+nav.top-nav .action-btn:hover {
+  opacity: 0.8;
+}
+nav.top-nav .chat-icon {
+  position: relative;
+}
+nav.top-nav .chat-icon::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 10px;
+  height: 10px;
+  background: #ef4444;
+  border-radius: 50%;
+  border: 1.5px solid white;
+}
+/* ===== LOGIN & SIGNUP PAGES ===== */
+.login-wrapper,
+.signup-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+.login-container,
+.signup-container {
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 3rem 2.5rem;
+  width: 100%;
+  max-width: 480px;
+}
+.login-header,
+.signup-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+.login-title,
+.signup-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #6d28d9; /* purple-700 */
+  margin-bottom: 0.5rem;
+  padding: 1.75rem;
+}
+.login-subtitle,
+.signup-subtitle {
+  font-size: 1.1rem;
+  color: #64748b;
+}
+/* ===== PURPLE HEART & HEADING STYLES (for login, signup, top nav, etc.) ===== */
+.login-heart,
+.purple-heart {
+  color: #7c3aed; /* vibrant purple-600 */
+  fill: #7c3aed;
+}
+.login-title:hover,
+.signup-title:hover,
+.title:hover,
+.purple-heart:hover,
+.login-heart:hover {
+  color: #5b21b6; /* darker purple on hover */
+  transform: scale(1.1);
+  transition: all 0.2s ease;
+}
+/* ===== MEDICAL INFO & PRESCRIPTIONS ===== */
+.medical-info-section,
+.prescribed-medications-section {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+}
+.medical-info-header,
+.prescribed-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+/* ── Updated: 4-column grid for medical info + prescriptions ── */
+.medical-info-grid,
+.prescribed-medications-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .medical-info-grid,
+  .prescribed-medications-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .medical-info-grid,
+  .prescribed-medications-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.medical-info-item,
+.med-item {
+  background: #f8fafc;
+  border-radius: 0.875rem;
+  padding: 1.25rem;
+  border: 1px solid #e2e8f0;
+}
+
+/* ===== STATS GRID – 4 EQUAL CONTAINERS ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem; /* slightly increased for better separation */
+  margin-bottom: 2.5rem;
+}
+
+@media (max-width: 1100px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat-item {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.stat-item.alerts {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+.stat-item.alerts .stat-number {
+  color: #b91c1c;
+}
+.stat-label {
+  font-size: 1rem;
+  color: #64748b;
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+/* ===== HIGH-RISK BANNER – LIGHT RED ===== */
+.high-risk-banner {
+  background: #fef2f2;
+  border: 2px solid #f87171;
+  border-radius: 1rem;
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+  color: #991b1b;
+}
+.high-risk-banner h3 {
+  color: #b91c1c;
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+/* ===== ALLERGIES ===== */
+.allergies-known {
+  background: #fef2f2;
+  border: 2px solid #ef4444;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+/* ===== BUTTONS ===== */
+button {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+button:hover {
+  opacity: 0.9;
+}
+/* ===== INPUTS ===== */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+}
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+/* ===== CARDS ===== */
+.card {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+.quick-action-btn {
+  @apply w-full p-6 rounded-xl text-white shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col items-center gap-3;
+}
+.quick-action-btn:hover {
+  transform: translateY(-2px);
+}
+.quick-action-btn svg {
+  @apply w-8 h-8;
+}
+.quick-action-btn p:first-of-type {
+  @apply font-semibold text-lg;
+}
+.quick-action-btn p:last-of-type {
+  @apply text-sm opacity-90;
+}
+/* ===== NEW ADDITIONS YOU ASKED FOR ===== */
+/* 1. More space between sections */
+.card + .card,
+.medical-info-section + *,
+.prescribed-medications-section + *,
+.activity-restrictions-section + *,
+.allergies-known + *,
+.stats-grid + *,
+.high-risk-banner + *,
+.symptom-history-list + *,
+.checkin-history-list + * {
+  margin-top: 4rem !important;
+}
+/* 2. Colored icons for each section heading */
+.patient-section-header svg,
+.section-header svg {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+/* Specific icon colors per section */
+.medical-info-section .patient-section-header svg,
+.medical-info-header svg {
+  color: #4f46e5;
+} /* indigo */
+.prescribed-medications-section .patient-section-header svg,
+.prescribed-header svg {
+  color: #7c3aed;
+} /* purple */
+.activity-restrictions-section .patient-section-header svg {
+  color: #2563eb;
+} /* blue */
+.allergies-known .patient-section-header svg {
+  color: #dc2626;
+} /* red */
+.symptom-history-list .patient-section-header svg {
+  color: #4f46e5;
+} /* indigo */
+.checkin-history-list .patient-section-header svg {
+  color: #16a34a;
+} /* green */
+.quick-actions .patient-section-header svg {
+  color: #7c3aed;
+} /* purple */
+/* 3. Quick Actions buttons – colorful gradients */
+.quick-action-btn.log-symptom {
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+}
+.quick-action-btn.check-in {
+  background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+}
+.quick-action-btn.chat-doctor {
+  background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+}
+/* 4. Symptom section items – colored containers on hover/click */
+.symptom-history-item {
+  transition: all 0.3s ease;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.symptom-history-item:hover,
+.symptom-history-item:focus,
+.symptom-history-item:active {
+  border-color: #6366f1;
+  background: #f3e8ff;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.15);
+}
+/* 5. Live Chat – colorful bubbles & header */
+.chat-header {
+  background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+  color: white;
+  padding: 1.25rem 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  border-radius: 1rem 1rem 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.message-from-user {
+  background: #7c3aed;
+  color: white;
+  border-radius: 1.25rem 1.25rem 0 1.25rem;
+  padding: 1rem 1.5rem;
+  max-width: 80%;
+  margin-left: auto;
+}
+.message-from-other {
+  background: #e0f2fe;
+  color: #1e293b;
+  border-radius: 1.25rem 1.25rem 1.25rem 0;
+  padding: 1rem 1.5rem;
+  max-width: 80%;
+  margin-right: auto;
+}
+.message-emergency {
+  background: #fee2e2;
+  border: 2px solid #ef4444;
+  color: #991b1b;
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+/* 6. Prevent chat scroll jumping (smooth scrolling & no auto-scroll) */
+.chat-messages {
+  overflow-y: auto;
+  padding: 1.5rem;
+  background: #f8fafc;
+  scroll-behavior: smooth;
+}
+/* Optional: make chat scroll stay at bottom only when new message arrives */
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-messages::-webkit-scrollbar-thumb {
+  background: #7c3aed;
+  border-radius: 3px;
+}
+/* =============================================================================
+     === NEW ADDITIONS – ONLY APPENDED – NOTHING ABOVE WAS CHANGED ===
+     ============================================================================= */
+/* Make medical history and prescribed medications items light blue like restrictions */
+.medical-info-item,
+.med-item {
+  background: #f0f9ff;
+  border: 1px solid #bfdbfe;
+}
+.medical-info-item:hover,
+.med-item:hover {
+  background: #e0f2fe;
+  border-color: #93c5fd;
+}
+/* Daily check-ins – make each entry look like a card */
+.checkin-history-list > *,
+.checkin-item,
+.checkin-history-item,
+.checkin-entry {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.875rem;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+/* New check-in button */
+.new-checkin-btn,
+button.new-checkin,
+.checkin-history .btn-primary {
+  background: linear-gradient(135deg, #10b981, #34d399);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+}
+/* Submit symptom button */
+.submit-symptom-btn,
+button.submit-symptom,
+.symptom-form button[type="submit"] {
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  color: white;
+  border: none;
+  padding: 0.875rem 1.75rem;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+/* Cancel buttons */
+.cancel-btn,
+button.cancel {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 500;
+}
+/* Complete check-in button */
+.complete-checkin-btn,
+button.complete-checkin,
+.checkin-form button[type="submit"] {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: white;
+  border: none;
+  padding: 0.875rem 2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+}
+/* Chat with doctor button – especially in high-risk section */
+.chat-doctor-btn,
+.high-risk-banner button,
+.alert-section button.chat {
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  color: white;
+  border: none;
+  padding: 0.875rem 1.75rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.25);
+}
+/* A bit more breathing room between major containers */
+.medical-info-section,
+.prescribed-medications-section,
+.checkin-history-list,
+.symptom-history-list,
+.high-risk-banner,
+.allergies-known {
+  margin-bottom: 2.5rem !important;
+}
+/* ===== SPACE BETWEEN LIVE CHAT MESSAGES ===== */
+.chat-messages > div,
+.message-from-user + *,
+.message-from-other + *,
+.message-emergency + * {
+  margin-bottom: 1.25rem !important; /* 20px space between each message */
+}
+.chat-messages > div:last-child {
+  margin-bottom: 0 !important; /* no extra space after the last message */
+}
+/* Medicine name & mg bold + bigger – description/usage normal but larger */
+.med-name,
+.med-dose {
+  font-weight: 800 !important;
+  font-size: 1.4rem !important;
+  line-height: 1.3;
+}
+.med-use,
+.med-item p:not(.med-name):not(.med-dose) {
+  font-weight: 400 !important;
+  font-size: 1.2rem !important;
+}
+/* Surgery name, date, surgeon bold + larger */
+.medical-info-item label {
+  font-weight: 700 !important;
+  font-size: 1.3rem !important;
+}
+/* Known Allergies – bigger red container + bold text */
+.allergies-known {
+  padding: 2.5rem !important;
+  margin-bottom: 3rem !important;
+  font-size: 1.3rem !important;
+}
+.allergies-known .med-name,
+.allergies-known .med-dose,
+.allergies-known .med-use,
+.allergies-known p {
+  font-weight: 700 !important;
+}
+/* Bold words: Log, Severity, Alert, Adherence */
+.stat-label:contains("Logs"),
+.stat-label:contains("Severity"),
+.stat-label:contains("Alerts"),
+.stat-label:contains("Adherence"),
+.log-label,
+.severity-label,
+.alert-label,
+.adherence-label,
+.symptom-details strong,
+.high-risk-banner strong {
+  font-weight: 800 !important;
+  font-size: 1.15rem !important;
+}
+/* Chat with Doctor button – indigo color */
+.chat-doctor-btn,
+.btn-chat-doctor,
+button.chat-doctor,
+.quick-action-btn.chat-doctor {
+  background: #4f46e5 !important;
+  color: white !important;
+  border: none !important;
+  padding: 1rem 2rem !important;
+  border-radius: 0.75rem !important;
+  font-weight: 700 !important;
+}
+/* Log Symptom button – indigo */
+.log-symptom-btn,
+button.log-symptom,
+.quick-action-btn.log-symptom,
+.symptoms-btn {
+  background: #4f46e5 !important;
+  color: white !important;
+}
+/* Check-In button – green */
+.check-in-btn,
+button.check-in,
+.quick-action-btn.check-in,
+.new-check-in-btn {
+  background: #10b981 !important;
+  color: white !important;
+}
+/* Quick Actions section – colored background */
+.quick-actions,
+.quick-actions-section,
+.quick-action-panel,
+.quick-action-container {
+  background: #f3e8ff; /* light purple tint */
+  border: 1px solid #d8b4fe;
+  border-radius: 1rem;
+  padding: 2rem;
+  margin-top: 2rem;
+}
+.quick-actions h3,
+.quick-actions .patient-section-header {
+  color: #7c3aed !important;
+}
+/* ===== NORMAL-SIZE BUTTONS – CLEAN, COLORED, SUBTLE SPACING ===== */
+/* Standard button size – normal, not big */
+button,
+.btn,
+.action-btn,
+.ui-button,
+.ui.button,
+button[type="button"],
+button[type="submit"],
+a.button,
+.link-button,
+.quick-action-btn,
+.cancel-btn,
+.logout-btn,
+.chat-doctor-btn,
+.check-in-btn,
+.log-symptom-btn,
+.submit-symptom-btn {
+  padding: 0.65rem 1.35rem !important; /* normal padding */
+  font-size: 1rem !important; /* standard text */
+  min-width: 120px !important; /* comfortable width */
+  min-height: 40px !important; /* standard height */
+  border-radius: 0.5rem !important; /* clean rounded corners */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06) !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+  border: none !important;
+}
+/* Subtle space between buttons */
+button + button,
+.btn + .btn,
+.action-btn + .action-btn,
+.flex.gap-5 > button,
+.flex.gap-6 > button,
+.space-x-5 > button,
+.space-x-6 > button,
+.space-y-5 > button + button,
+.space-y-6 > button + button,
+.quick-action-btn + .quick-action-btn {
+  margin-left: 0.75rem !important;
+  margin-top: 0.75rem !important;
+}
+/* Very subtle hover – light lift */
+button:hover,
+.btn:hover,
+.action-btn:hover,
+.quick-action-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1) !important;
+}
+/* Purple base for most buttons (Chat with Doctor style) */
+button:not(.bg-green-600):not(.bg-red-600):not(.bg-gray-300),
+.quick-action-btn,
+.ui.buttonPrimary,
+.btn-primary,
+.submit-btn,
+.log-btn,
+.symptom-btn,
+.chat-btn,
+.action-btn:not(.logout) {
+  background: #7c3aed !important; /* purple */
+  color: white !important;
+}
+/* Green for Check-In */
+.bg-green-600,
+button.bg-green-600,
+.check-in-btn,
+.new-check-in-btn,
+.complete-checkin-btn {
+  background: #10b981 !important;
+  color: white !important;
+}
+/* Red for logout/alert */
+.bg-red-600,
+button.bg-red-600,
+.logout-btn,
+.alert-btn {
+  background: #ef4444 !important;
+  color: white !important;
+}
+/* Cancel / secondary – white + purple border */
+.cancel-btn,
+button.cancel,
+.bg-gray-300,
+button.bg-gray-300 {
+  background: white !important;
+  color: #7c3aed !important;
+  border: 1.5px solid #7c3aed !important;
+}
+/* Quick Actions container – light purple background + normal spacing */
+.quick-actions,
+.quick-action-panel,
+div.space-y-5,
+div.space-y-6,
+.quick-actions-section {
+  background: #f3e8ff !important;
+  border: 1px solid #d8b4fe !important;
+  border-radius: 1rem !important;
+  padding: 1.25rem !important;
+  gap: 1.25rem !important; /* normal space between buttons */
+}
+/* Login buttons side by side + spacing */
+.login-container .space-y-6 {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+@media (min-width: 640px) {
+  .login-container .flex.flex-col.sm\:flex-row {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+/* ===== FIX: Add space between Login & Sign Up buttons ===== */
+/* Buttons container spacing */
+.login-container .flex.flex-col.sm\:flex-row {
+  gap: 10rem !important; /* 24px space between buttons */
+}
+/* Make sure buttons don't stick together on mobile */
+.login-container .flex.flex-col.sm\:flex-row {
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+@media (min-width: 640px) {
+  .login-container .flex.flex-col.sm\:flex-row {
+    flex-direction: row !important;
+    align-items: center !important;
+  }
+}
+/* Optional: make Sign Up button slightly narrower if needed */
+.login-container .text-indigo-600 {
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+/* =============================================================================
+   === MAKE DOCTOR'S VIEW CONTAINERS LOOK LIKE PATIENT'S VIEW ===
+   ============================================================================= */
+/* Apply patient-style light blue containers to doctor's dashboard sections */
+.doctor-dashboard .card,
+.doctor-view .card,
+.doctor-portal .card,
+.doctor-container,
+.doctor-section,
+.doctor-card,
+.doctor-info-section,
+.doctor-stats-section,
+.doctor-patients-list,
+.doctor-appointments,
+.doctor-messages,
+.doctor-high-risk,
+.doctor-checkins {
+  background: #f0f9ff !important; /* same light blue as patient medical info */
+  border: 1px solid #bfdbfe !important; /* same soft blue border */
+  border-radius: 1.25rem !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08) !important;
+  padding: 2rem !important;
+  margin-bottom: 2.5rem !important;
+}
+/* Hover effect like patient view */
+.doctor-dashboard .card:hover,
+.doctor-view .card:hover,
+.doctor-portal .card:hover,
+.doctor-section:hover,
+.doctor-card:hover,
+.doctor-info-section:hover {
+  background: #e0f2fe !important;
+  border-color: #93c5fd !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+  transform: translateY(-2px) !important;
+  transition: all 0.25s ease !important;
+}
+/* Doctor's portal header & titles - match patient portal style */
+.doctor-portal .patient-section-header,
+.doctor-portal h2,
+.doctor-portal h3,
+.doctor-view h2,
+.doctor-dashboard h2,
+.doctor-title {
+  color: #1d4ed8 !important; /* same blue as patient headers */
+  font-weight: 700 !important;
+  margin-bottom: 1.5rem !important;
+}
+/* Doctor's patient list items - same card style as patient medical items */
+.doctor-patients-list > div,
+.doctor-patient-card,
+.doctor-patient-item {
+  background: #f0f9ff !important;
+  border: 1px solid #bfdbfe !important;
+  border-radius: 1rem !important;
+  padding: 1.5rem !important;
+  margin-bottom: 1.25rem !important;
+}
+/* Doctor's stats grid - same as patient stats */
+.doctor-stats-grid,
+.doctor-stats,
+.doctor-dashboard .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+/* Doctor's high-risk/alert banner - same red style as patient */
+.doctor-high-risk,
+.doctor-alert-banner,
+.doctor-high-risk-section {
+  background: #fef2f2 !important;
+  border: 3px solid #f87171 !important;
+  border-radius: 1.25rem !important;
+  padding: 2rem !important;
+  color: #991b1b !important;
+}
+/* Doctor's portal overall wrapper - light blue tint like patient portal */
+.doctor-portal,
+.doctor-view,
+.doctor-dashboard,
+.doctor-container {
+  background: #f8faff !important; /* very light blue tint for whole doctor portal */
+  min-height: 100vh !important;
+}
+/* =============================================================================
+   === CONTAINERS FOR MEDICAL RECORD SUMMARY & AI CLINICAL NARRATIVES ===
+   ============================================================================= */
+/* Medical Record Summary container */
+.medical-record-summary,
+.medical-summary-container,
+.summary-section,
+.medical-record-card,
+#medical-summary,
+.medical-record-summary-card {
+  background: #f0f9ff !important; /* light blue like patient medical info */
+  border: 1px solid #bfdbfe !important;
+  border-radius: 1.25rem !important;
+  padding: 2rem !important;
+  margin: 2rem 0 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08) !important;
+}
+/* AI-generated clinical narratives container */
+.ai-clinical-narrative,
+.ai-narrative-container,
+.clinical-narrative-section,
+.ai-summary-card,
+#ai-narrative,
+.ai-clinical-summary {
+  background: #f8faff !important; /* very light blue tint */
+  border: 1px solid #dbeafe !important;
+  border-radius: 1.25rem !important;
+  padding: 2rem !important;
+  margin: 2rem 0 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08) !important;
+  border-left: 5px solid #3b82f6 !important; /* subtle blue left accent */
+}
+/* Hover effect for both containers (same as patient view) */
+.medical-record-summary:hover,
+.medical-summary-container:hover,
+.ai-clinical-narrative:hover,
+.ai-narrative-container:hover {
+  border-color: #93c5fd !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+  transform: translateY(-2px) !important;
+  transition: all 0.25s ease !important;
+}
+/* Headers inside the containers */
+.medical-record-summary h2,
+.medical-record-summary h3,
+.ai-clinical-narrative h2,
+.ai-clinical-narrative h3,
+.summary-title,
+.narrative-title {
+  color: #1d4ed8 !important; /* same blue as patient headers */
+  font-weight: 700 !important;
+  margin-bottom: 1.25rem !important;
+}
+/* Make content inside more readable */
+.medical-record-summary p,
+.ai-clinical-narrative p,
+.summary-content,
+.narrative-content {
+  font-size: 1.1rem !important;
+  line-height: 1.7 !important;
+  color: #1e293b !important;
+}
+/* Hover effect for summary & record items */
+.medical-summary-item,
+.med-item-container,
+.doctor-notes-container,
+.restriction-item-container,
+.allergies-known,
+.summary-item-container {
+  transition: all 0.25s ease !important;
+}
+.medical-summary-item:hover,
+.med-item-container:hover,
+.doctor-notes-container:hover,
+.restriction-item-container:hover,
+.allergies-known:hover,
+.summary-item-container:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12) !important;
+  border-color: #93c5fd !important;
+}
+/* ──────────────────────────────────────────────── */
+/* FORCE MORE BUTTON SPACING – LAST RESORT */
+/* ──────────────────────────────────────────────── */
+/* 1. Any time two buttons are siblings → force left margin */
+button + button,
+.btn + button,
+button + .btn,
+.action-btn + button,
+.cancel-btn + button,
+.submit-btn + button,
+.chat-doctor-btn + button,
+.log-symptom-btn + button,
+.check-in-btn + button,
+.quick-action-btn + .quick-action-btn,
+*[class*="btn"] + *[class*="btn"],
+button[type="submit"] + button,
+button:not([type="submit"]) + button[type="submit"] {
+  margin-left: 1.25rem !important; /* 20px – feel free to change to 1.5rem or 2rem */
+}
+/* 2. Force gap on almost any flex container that has buttons as children */
+.flex > button,
+.flex > .btn,
+.flex > [class*="btn"],
+.flex.items-center > button,
+.flex.justify-end > button,
+.flex.justify-between > button,
+.flex.justify-center > button,
+.space-x-* > button,
+.gap-* > button {
+  margin-right: 1.25rem !important; /* fallback if gap is ignored */
+}
+/* Override any tiny or zero gap */
+.flex.gap-1,
+.flex.gap-2,
+.flex.gap-3,
+.space-x-1 > *,
+.space-x-2 > *,
+.space-x-3 > * {
+  gap: 1.25rem !important;
+}
+/* 3. Quick actions – make sure they breathe even more */
+.quick-actions,
+.quick-action-panel,
+.quick-action-container,
+div:has(> .quick-action-btn) {
+  gap: 1.5rem !important;
+  padding: 1.5rem !important;
+}
+/* 4. Login / auth buttons – very common pain point */
+.login-container button,
+.signup-container button,
+.auth-form button,
+.flex.sm\:flex-row button {
+  margin: 0.5rem 0.75rem !important; /* all-around margin so they never touch */
+}
+@media (min-width: 640px) {
+  .login-container .flex.flex-col.sm\:flex-row,
+  .auth-buttons {
+    gap: 2rem !important; /* generous on desktop */
+  }
+}
+/* 5. Form action bars (submit/cancel usually at bottom) */
+.form-actions,
+.actions,
+.modal-footer,
+.dialog-footer,
+.card-footer,
+div:has(> button[type="submit"]) {
+  gap: 1.5rem !important;
+  justify-content: flex-end !important;
+  margin-top: 1.75rem !important;
+}
+/* =========================================================
+SILENTAI ADD-ON LAYER
+DOES NOT MODIFY ANY EXISTING STYLES
+ONLY ADDS EXTRA MOBILE SUPPORT & USABILITY
+========================================================= */
+
+/* Ensure proper mobile rendering */
+html {
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+
+/* Prevent accidental horizontal scrolling */
+body {
+  overflow-x: hidden;
+}
+
+/* Improve touch responsiveness on mobile */
+button,
+a,
+input,
+textarea,
+select {
+  touch-action: manipulation;
+}
+
+/* Make media scale safely on phones */
+img,
+video,
+svg,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Enable smoother scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Improve tap highlight on mobile browsers */
+a,
+button {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Better scrollbar appearance (non-destructive) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+}
+
+/* Improve keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+/* Improve mobile safe area handling (for iPhone notch) */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Allow containers to wrap naturally on very small screens */
+@media (max-width: 480px) {
+  nav.top-nav ul {
+    flex-wrap: wrap;
+  }
+
+  .stats-grid,
+  .medical-info-grid,
+  .prescribed-medications-list {
+    overflow-x: auto;
+  }
+}
+
+/* Enable momentum scrolling for iOS */
+.chat-messages,
+.medical-info-section,
+.prescribed-medications-section,
+.symptom-history-list,
+.checkin-history-list {
+  -webkit-overflow-scrolling: touch;
+}
+/* General body and text */
+body {
+  font-family: "Inter", sans-serif;
+  text-align: center;
+  background-color: #f0f4f8; /* light gray-blue */
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+/* Buttons */
+button {
+  background-color: #4f46e5; /* indigo */
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #4338ca;
+}
+
+/* Button groups: add uniform spacing */
+.button-group {
+  display: flex;
+  flex-wrap: wrap; /* wraps on smaller screens */
+  gap: 0.75rem; /* uniform space between buttons */
+  justify-content: center; /* center buttons horizontally */
+  margin-bottom: 1rem;
+}
+
+/* Inputs and textareas */
+input,
+textarea {
+  border: 1px solid #ccc;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 0.75rem;
+}
+
+/* Cards / Containers */
+.card {
+  background-color: white;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+/* Tabs */
+.tab-group {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tab-group button {
+  flex: 1;
+}
+
+/* Quick fix for your app: spacing between symptom type buttons */
+.symptom-type-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Small reusable colors */
+.text-red {
+  color: #dc2626;
+}
+.text-green {
+  color: #16a34a;
+}
+.text-yellow {
+  color: #ca8a04;
+}
+
+.bg-red {
+  background-color: #fee2e2;
+}
+.bg-green {
+  background-color: #d1fae5;
+}
+.bg-yellow {
+  background-color: #fef3c7;
+}
+/* ===== HIGH RISK ALERT SECTION – Modern & Eye-Friendly ===== */
+.high-risk-container {
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  border: 1px solid #fecaca;
+  background: linear-gradient(to bottom, #fff5f5, #ffffff);
+  transition: all 0.3s ease;
+  margin-bottom: 2.5rem;
+}
+
+.high-risk-header {
+  background: linear-gradient(to right, #e53e3e, #c53030);
+  color: white;
+  padding: 1.25rem 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.high-risk-header h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+
+.high-risk-header .alert-count {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  animation: subtlePulse 2s infinite;
+}
+
+@keyframes subtlePulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.high-risk-content {
+  padding: 1.75rem;
+}
+
+.high-risk-empty {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 1rem;
+  padding: 2rem;
+  text-align: center;
+  color: #166534;
+}
+
+.high-risk-empty svg {
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+}
+
+.high-risk-alert-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  border-left: 5px solid #e53e3e;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.high-risk-alert-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.high-risk-alert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.high-risk-priority-badge {
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.priority-critical {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.priority-high {
+  background: #fef3c7;
+  color: #92400e;
+}
+.priority-medium {
+  background: #e0f2fe;
+  color: #1e40af;
+}
+
+.high-risk-message {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.high-risk-reasoning {
+  font-size: 0.95rem;
+  color: #4b5563;
+  font-style: italic;
+  margin-bottom: 1.25rem;
+}
+
+.high-risk-cta-button {
+  width: 100%;
+  background: linear-gradient(to right, #e53e3e, #c53030);
+  color: white;
+  font-weight: 700;
+  font-size: 1.125rem;
+  padding: 1rem 1.75rem;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  box-shadow: 0 4px 12px rgba(229, 62, 62, 0.25);
+  transition: all 0.3s ease;
+}
+
+.high-risk-cta-button:hover {
+  background: linear-gradient(to right, #c53030, #9b2c2c);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(229, 62, 62, 0.35);
+}
